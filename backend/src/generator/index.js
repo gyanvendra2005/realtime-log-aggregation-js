@@ -1,5 +1,4 @@
 import { randomUUID } from "crypto";
-import { Kafka } from "kafkajs";
 import { kafka } from "../kafka.js";
 
 const LEVELS = ["INFO", "DEBUG", "WARN", "ERROR"];

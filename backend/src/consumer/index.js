@@ -1,5 +1,4 @@
 import "dotenv/config";
-import { Kafka } from "kafkajs";
 import { initDB, insertLogBatch } from "../db/index.js";
 import { createWebSocketHub } from "../ws/hub.js";
 import { kafka } from "../kafka.js";
@@ -7,7 +6,6 @@ import { kafka } from "../kafka.js";
 const BATCH_SIZE_LIMIT = 50;
 const MAX_WAIT_MS = 500;
 const TOPIC = "system-logs";
-const port = Number(process.env.PORT || 8082)
 
 async function start() {
   if (!process.env.DATABASE_URL) {
