@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SystemLog {
+  id        String   @db.Uuid
+  timestamp DateTime @db.Timestamptz
+  level     String   @db.VarChar(10)
+  service   String   @db.VarChar(50)
+  message   String
+
+  @@id([id, timestamp])
+  @@index([timestamp(sort: Desc)], map: "idx_logs_timestamp")
+  @@index([service, level], map: "idx_logs_service_level")
+  @@map("system_logs")
+}
